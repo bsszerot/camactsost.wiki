@@ -51,7 +51,7 @@ Alias /camactsost /var/www/camactsost
 
 5. Рестартовать Apache и проверить доступность интерфейса http://<имя_домена_или_IP>/camactosot
 
-6. Установить дополнения в кластер СУБД, если востребован соответствующий функционал КАМАктСОСт - pg_wait_sampling, pg_stat_statements, pg_store_plans, pg_cron, ddlx
+6. Установить и сконфигурировать дополнения в кластер СУБД, если востребован соответствующий функционал КАМАктСОСт - pg_wait_sampling, pg_stat_statements, pg_store_plans, pg_cron, ddlx, etc ...
 
 7. развернуть в кластере соотвестсвующие объекты КАМАктСоСт - таблицы, индексы, процедуры, последовательности из  /usr/local/camactsost/SQL/kamactsost_create_tables_v.0.3_20250417_01.sql
 
