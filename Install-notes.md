@@ -33,17 +33,17 @@ ln -s /etc/httpd2/conf/mods-available/cgi.load /etc/httpd2/conf/mods-enabled/cgi
 
 <PRE>
 ScriptAlias /camactsost/cgi/ /var/www/camactsost/cgi/
-&lt;Directory /var/www/camactsost/cgi/>
+&lt;Directory /var/www/camactsost/cgi/&gt;
      Options ExecCGI FollowSymLinks
      AllowOverride All
      Require all granted
-  </Directory>
+  &lt;/Directory&gt;
 Alias /camactsost /var/www/camactsost
-<Directory /var/www/camactsost/>
+&lt;Directory /var/www/camactsost/&gt;
      Options Includes Indexes FollowSymLinks
      AllowOverride All
      Require all granted
-  </Directory>
+  &lt;/Directory&gt;
 </PRE>
 
 4. Актуализировать имя домена в файлах каталога /var/www/camactsost/html/include
