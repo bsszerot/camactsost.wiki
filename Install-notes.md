@@ -1,7 +1,11 @@
+Заметки по установке на ALT Linux p11
+
 1. Установить требуемые пакеты
 
 <PRE>
+# актуализировать корректные имена пакетов
 apt-get install perl-DBI, perl-DBD:Pg, apache2, perl-ExtUtils-MakeMaker-CPANfile, perl-GD, perl-DBI-devel, perl-GD-Text
+
 wget https://cpan.metacpan.org/authors/id/D/DA/DARNOLD/DBD-Chart-0.82.tar.gz
 gunzip DBD-Chart-0.82.tar.gz
 tar -xvf DBD-Chart-0.82.tar 
