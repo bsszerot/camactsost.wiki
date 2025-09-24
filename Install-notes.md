@@ -1,0 +1,63 @@
+1. Установить требуемые пакеты
+
+`apt-get install perl-DBI, perl-DBD:Pg, apache2, perl-ExtUtils-MakeMaker-CPANfile, perl-GD, perl-DBI-devel, perl-GD-Text`
+`wget https://cpan.metacpan.org/authors/id/D/DA/DARNOLD/DBD-Chart-0.82.tar.gz`
+`gunzip DBD-Chart-0.82.tar.gz  `
+`tar -xvf DBD-Chart-0.82.tar `
+`cd ./DBD-Chart-0.82`
+`perl ./Makefile.PL`
+`make ; make install`
+
+2. Скачать и развернуть КАМАктСоСт
+`mkdir /var/www/camactsost`
+`mkdir /usr/local/camactsost`
+`cd /usr/local/camactsost`
+`wget https://github.com/bsszerot/camactsost/archive/refs/heads/main.zip ; unzip main.zip`
+`cd camactsost-main`
+`mv cgi html /var/www/camactsost`
+`mv SQL bin conf docs lib ./..`
+`#rm -rf /usr/local/camactsost/camactsost-main`
+`rm -f /var/www/camactsost/cgi/common_parameter.camactsost`
+`ln -s /usr/local/camactsost/conf/common_parameter.camactsost`
+`cd /usr/local/camactsost/conf`
+`sed -i -e "s/\/home\/cragr\/camactsost/\/usr\/local\/camactsost/g" common_parameter.camactsost  `
+`sed -i -e "s/zrt.ourorbits.ru/pg4admin.zerot.local/g" common_parameter.camactsost  `
+`ln -s /etc/httpd2/conf/mods-available/cgi.load /etc/httpd2/conf/mods-enabled/cgi.load`
+
+3. Настроить Apache. Добавить перед закрывающим тэгом <VirtualHost> в  /etc/httpd2/conf/sites-enabled/000-default.conf
+`ScriptAlias /camactsost/cgi/ /var/www/camactsost/cgi/`
+`<Directory /var/www/camactsost/cgi/>`
+     `Options ExecCGI FollowSymLinks`
+     `AllowOverride All`
+     `Require all granted`
+  `</Directory>`
+`Alias /camactsost /var/www/camactsost`
+`<Directory /var/www/camactsost/>`
+     `Options Includes Indexes FollowSymLinks`
+     `AllowOverride All`
+     `Require all granted`
+  `</Directory>`
+
+4. Актуализировать имя домена в файлах каталога /var/www/camactsost/html/include
+
+5. Актуализировать переменные в /var/www/camactsost/cgi/common_parameter.camactsost
+
+6. Рестартовать Apache и проверить доступность интерфейса http://<имя_домена_или_IP>/camactosot
+
+7. Установить дополнения в кластер СУБД, если востребован соответствующий функционал КАМАктСОСт - pg_wait_sampling, pg_stat_statements, pg_store_plans, pg_cron, ddlx
+
+8. развернуть в кластере соотвестсвующие объекты КАМАктСоСт - таблицы, индексы, процедуры, последовательности из  /usr/local/camactsost/SQL/kamactsost_create_tables_v.0.3_20250417_01.sql
+
+9. настроить запуск сбора данных в планировщике операционной системы
+
+# -- старт коллектора статистики SAH, повторный пишет, но второй запуск не делает
+*/5 * * * * /usr/local/camactsost/bin/start_PG_stats_collector.sh
+
+10. настроить расширенный запуск сбора данных в планировщике СУБД
+
+`*/2 * * * *  CALL bestat_fill_ws_history()`
+`0 12 * * *   DELETE FROM cron.job_run_details WHERE end_time < now() - interval '7 days'`
+`*/15 * * * * CALL public.bestat_create_snapshot()`
+
+
+
