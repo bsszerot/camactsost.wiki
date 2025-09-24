@@ -1,12 +1,14 @@
 1. Установить требуемые пакеты
 
-`apt-get install perl-DBI, perl-DBD:Pg, apache2, perl-ExtUtils-MakeMaker-CPANfile, perl-GD, perl-DBI-devel, perl-GD-Text`
-`wget https://cpan.metacpan.org/authors/id/D/DA/DARNOLD/DBD-Chart-0.82.tar.gz`
-`gunzip DBD-Chart-0.82.tar.gz  `
-`tar -xvf DBD-Chart-0.82.tar `
-`cd ./DBD-Chart-0.82`
-`perl ./Makefile.PL`
-`make ; make install`
+<PRE>
+apt-get install perl-DBI, perl-DBD:Pg, apache2, perl-ExtUtils-MakeMaker-CPANfile, perl-GD, perl-DBI-devel, perl-GD-Text
+wget https://cpan.metacpan.org/authors/id/D/DA/DARNOLD/DBD-Chart-0.82.tar.gz
+gunzip DBD-Chart-0.82.tar.gz
+tar -xvf DBD-Chart-0.82.tar 
+cd ./DBD-Chart-0.82
+perl ./Makefile.PL
+make ; make install
+</PRE>
 
 2. Скачать и развернуть КАМАктСоСт
 
@@ -28,18 +30,21 @@ ln -s /etc/httpd2/conf/mods-available/cgi.load /etc/httpd2/conf/mods-enabled/cgi
 </PRE>
 
 3. Настроить Apache. Добавить перед закрывающим тэгом <VirtualHost> в  /etc/httpd2/conf/sites-enabled/000-default.conf
-`ScriptAlias /camactsost/cgi/ /var/www/camactsost/cgi/`
-`<Directory /var/www/camactsost/cgi/>`
-     `Options ExecCGI FollowSymLinks`
-     `AllowOverride All`
-     `Require all granted`
-  `</Directory>`
-`Alias /camactsost /var/www/camactsost`
-`<Directory /var/www/camactsost/>`
-     `Options Includes Indexes FollowSymLinks`
-     `AllowOverride All`
-     `Require all granted`
-  `</Directory>`
+
+<PRE>
+ScriptAlias /camactsost/cgi/ /var/www/camactsost/cgi/
+<Directory /var/www/camactsost/cgi/>
+     Options ExecCGI FollowSymLinks
+     AllowOverride All
+     Require all granted
+  </Directory>
+Alias /camactsost /var/www/camactsost
+<Directory /var/www/camactsost/>
+     Options Includes Indexes FollowSymLinks
+     AllowOverride All
+     Require all granted
+  </Directory>
+</PRE>
 
 4. Актуализировать имя домена в файлах каталога /var/www/camactsost/html/include
 
