@@ -10,6 +10,7 @@
 
 2. Скачать и развернуть КАМАктСоСт
 
+<PRE>
 mkdir /var/www/camactsost
 mkdir /usr/local/camactsost
 cd /usr/local/camactsost
@@ -24,6 +25,7 @@ cd /usr/local/camactsost/conf
 sed -i -e "s/\/home\/cragr\/camactsost/\/usr\/local\/camactsost/g" common_parameter.camactsost
 sed -i -e "s/zrt.ourorbits.ru/pg4admin.zerot.local/g" common_parameter.camactsost
 ln -s /etc/httpd2/conf/mods-available/cgi.load /etc/httpd2/conf/mods-enabled/cgi.load
+</PRE>
 
 3. Настроить Apache. Добавить перед закрывающим тэгом <VirtualHost> в  /etc/httpd2/conf/sites-enabled/000-default.conf
 `ScriptAlias /camactsost/cgi/ /var/www/camactsost/cgi/`
