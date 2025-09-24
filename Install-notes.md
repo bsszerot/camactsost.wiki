@@ -22,10 +22,11 @@ mv cgi html /var/www/camactsost
 mv SQL bin conf docs lib ./..
 #rm -rf /usr/local/camactsost/camactsost-main
 rm -f /var/www/camactsost/cgi/common_parameter.camactsost
-ln -s /usr/local/camactsost/conf/common_parameter.camactsost
+ln -s /usr/local/camactsost/conf/common_parameter.camactsost /var/www/camactsost/cgi/common_parameter.camactsost
 cd /usr/local/camactsost/conf
-sed -i -e "s/\/home\/cragr\/camactsost/\/usr\/local\/camactsost/g" common_parameter.camactsost
-sed -i -e "s/zrt.ourorbits.ru/pg4admin.zerot.local/g" common_parameter.camactsost
+# Актуализировать переменные в /var/www/camactsost/cgi/common_parameter.camactsost
+# - example - sed -i -e "s/\/home\/cragr\/camactsost/\/usr\/local\/camactsost/g" common_parameter.camactsost
+# - example - sed -i -e "s/zrt.ourorbits.com/pg4admin.zerot.local/g" common_parameter.camactsost
 ln -s /etc/httpd2/conf/mods-available/cgi.load /etc/httpd2/conf/mods-enabled/cgi.load
 </PRE>
 
@@ -48,27 +49,23 @@ Alias /camactsost /var/www/camactsost
 
 4. Актуализировать имя домена в файлах каталога /var/www/camactsost/html/include
 
-5. Актуализировать переменные в /var/www/camactsost/cgi/common_parameter.camactsost
+5. Рестартовать Apache и проверить доступность интерфейса http://<имя_домена_или_IP>/camactosot
 
-6. Рестартовать Apache и проверить доступность интерфейса http://<имя_домена_или_IP>/camactosot
+6. Установить дополнения в кластер СУБД, если востребован соответствующий функционал КАМАктСОСт - pg_wait_sampling, pg_stat_statements, pg_store_plans, pg_cron, ddlx
 
-7. Установить дополнения в кластер СУБД, если востребован соответствующий функционал КАМАктСОСт - pg_wait_sampling, pg_stat_statements, pg_store_plans, pg_cron, ddlx
+7. развернуть в кластере соотвестсвующие объекты КАМАктСоСт - таблицы, индексы, процедуры, последовательности из  /usr/local/camactsost/SQL/kamactsost_create_tables_v.0.3_20250417_01.sql
 
-8. развернуть в кластере соотвестсвующие объекты КАМАктСоСт - таблицы, индексы, процедуры, последовательности из  /usr/local/camactsost/SQL/kamactsost_create_tables_v.0.3_20250417_01.sql
-
-9. настроить запуск сбора данных в планировщике операционной системы
+8. настроить запуск сбора данных в планировщике операционной системы
 
 <PRE>
 # -- старт коллектора статистики SAH, повторный пишет, но второй запуск не делает
 */5 * * * * /usr/local/camactsost/bin/start_PG_stats_collector.sh
 </PRE>
 
-10. настроить расширенный запуск сбора данных в планировщике СУБД
+9. настроить расширенный запуск сбора данных в планировщике СУБД
 
 <PRE>
 */2 * * * *  CALL bestat_fill_ws_history()
 0 12 * * *   DELETE FROM cron.job_run_details WHERE end_time < now() - interval '7 days'
 */15 * * * * CALL public.bestat_create_snapshot()
 </PRE>
-
-
