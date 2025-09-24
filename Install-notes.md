@@ -63,9 +63,10 @@ Alias /camactsost /var/www/camactsost
 
 10. настроить расширенный запуск сбора данных в планировщике СУБД
 
-`*/2 * * * *  CALL bestat_fill_ws_history()`
-`0 12 * * *   DELETE FROM cron.job_run_details WHERE end_time < now() - interval '7 days'`
-`*/15 * * * * CALL public.bestat_create_snapshot()`
-
+<PRE>
+*/2 * * * *  CALL bestat_fill_ws_history()
+0 12 * * *   DELETE FROM cron.job_run_details WHERE end_time < now() - interval '7 days'
+*/15 * * * * CALL public.bestat_create_snapshot()
+</PRE>
 
 
