@@ -33,7 +33,7 @@ ln -s /etc/httpd2/conf/mods-available/cgi.load /etc/httpd2/conf/mods-enabled/cgi
 
 <PRE>
 ScriptAlias /camactsost/cgi/ /var/www/camactsost/cgi/
-<Directory /var/www/camactsost/cgi/>
+&lt;Directory /var/www/camactsost/cgi/>
      Options ExecCGI FollowSymLinks
      AllowOverride All
      Require all granted
