@@ -9,20 +9,21 @@
 `make ; make install`
 
 2. Скачать и развернуть КАМАктСоСт
-`mkdir /var/www/camactsost`
-`mkdir /usr/local/camactsost`
-`cd /usr/local/camactsost`
-`wget https://github.com/bsszerot/camactsost/archive/refs/heads/main.zip ; unzip main.zip`
-`cd camactsost-main`
-`mv cgi html /var/www/camactsost`
-`mv SQL bin conf docs lib ./..`
-`#rm -rf /usr/local/camactsost/camactsost-main`
-`rm -f /var/www/camactsost/cgi/common_parameter.camactsost`
-`ln -s /usr/local/camactsost/conf/common_parameter.camactsost`
-`cd /usr/local/camactsost/conf`
-`sed -i -e "s/\/home\/cragr\/camactsost/\/usr\/local\/camactsost/g" common_parameter.camactsost  `
-`sed -i -e "s/zrt.ourorbits.ru/pg4admin.zerot.local/g" common_parameter.camactsost  `
-`ln -s /etc/httpd2/conf/mods-available/cgi.load /etc/httpd2/conf/mods-enabled/cgi.load`
+
+mkdir /var/www/camactsost
+mkdir /usr/local/camactsost
+cd /usr/local/camactsost
+wget https://github.com/bsszerot/camactsost/archive/refs/heads/main.zip ; unzip main.zip
+cd camactsost-main
+mv cgi html /var/www/camactsost
+mv SQL bin conf docs lib ./..
+#rm -rf /usr/local/camactsost/camactsost-main
+rm -f /var/www/camactsost/cgi/common_parameter.camactsost
+ln -s /usr/local/camactsost/conf/common_parameter.camactsost
+cd /usr/local/camactsost/conf
+sed -i -e "s/\/home\/cragr\/camactsost/\/usr\/local\/camactsost/g" common_parameter.camactsost
+sed -i -e "s/zrt.ourorbits.ru/pg4admin.zerot.local/g" common_parameter.camactsost
+ln -s /etc/httpd2/conf/mods-available/cgi.load /etc/httpd2/conf/mods-enabled/cgi.load
 
 3. Настроить Apache. Добавить перед закрывающим тэгом <VirtualHost> в  /etc/httpd2/conf/sites-enabled/000-default.conf
 `ScriptAlias /camactsost/cgi/ /var/www/camactsost/cgi/`
